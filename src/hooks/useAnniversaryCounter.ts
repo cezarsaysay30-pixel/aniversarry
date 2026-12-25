@@ -56,13 +56,22 @@ function calculateElapsed(startDate: Date, now: Date): ElapsedTime {
   };
 }
 
+function parseLocalStartDate(isoDate: string): Date {
+  // Parse YYYY-MM-DD explicitly in local time to prevent UTC timezone off-by-one errors
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate);
+  if (match) {
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 0, 0, 0);
+  }
+  return new Date(isoDate);
+}
+
 export function useAnniversaryCounter(isoStartDate: string): ElapsedTime {
   const [elapsed, setElapsed] = useState<ElapsedTime>(() =>
-    calculateElapsed(new Date(isoStartDate), new Date())
+    calculateElapsed(parseLocalStartDate(isoStartDate), new Date())
   );
 
   useEffect(() => {
-    const start = new Date(isoStartDate);
+    const start = parseLocalStartDate(isoStartDate);
     const tick = () => {
       setElapsed(calculateElapsed(start, new Date()));
     };

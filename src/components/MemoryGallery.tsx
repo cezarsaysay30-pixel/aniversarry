@@ -59,13 +59,19 @@ export function MemoryGallery({ photos }: MemoryGalleryProps) {
 
   useEffect(() => {
     if (selectedIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showPrev();
       if (e.key === 'ArrowRight') showNext();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedIndex, closeLightbox, showPrev, showNext]);
 
   const activePhoto = selectedIndex !== null ? photos[selectedIndex] : null;

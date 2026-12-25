@@ -183,9 +183,12 @@ export function VideoMemories({
     }
   }, [activeMemory]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Keyboard Escape to close & Space to play/pause
+  // Keyboard Escape to close, Space to play/pause, and lock background scroll while modal is open
   useEffect(() => {
     if (!activeMemory) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeModal();
@@ -198,7 +201,10 @@ export function VideoMemories({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeMemory, closeModal]);
 
   useEffect(() => {

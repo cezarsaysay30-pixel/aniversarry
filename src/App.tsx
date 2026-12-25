@@ -29,7 +29,7 @@ export default function App() {
 
   const handleEnterSite = () => {
     setHasEnteredSite(true);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleFilmPlay = () => {

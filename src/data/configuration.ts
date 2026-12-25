@@ -54,8 +54,8 @@ export interface AnniversaryConfig {
 export const anniversaryConfig: AnniversaryConfig = {
   girlfriendName: 'Nazzy',
   anniversaryDate: '2025-12-26T00:00:00',
-  anniversaryLabel: 'DECEMBER 26, 2025 — DECEMBER 26, 2026',
-  websiteTitle: 'One Year With Nazzy',
+
+  websiteTitle: 'One Year ',
   theme: 'cinematic-romantic',
   musicStartsAfterOpening: true,
   colors: {
@@ -75,12 +75,11 @@ export const anniversaryConfig: AnniversaryConfig = {
     youtubeUrl: 'https://www.youtube.com/watch?v=OxV4MKL0MEc',
   },
   opening: {
-    eyebrow: 'A little something for you...',
-    recipient: 'To my favorite person, Nazzy.',
+
     handwrittenAccent: 'Happy First Anniversary ♡',
-    envelopeNote: 'My love, Nazzy.',
+
     buttonLabel: 'Open your letter',
-    bottomCaption: 'A little letter, filled with everything my heart wants to say.',
+
     letterGreeting: 'My dearest Nazzy,',
     letterPreview:
       'Before you step into this little world I made for us, take a slow breath and know this: loving you has been the softest, brightest, most meaningful chapter of my entire life. Every single day with you has felt like coming home.',

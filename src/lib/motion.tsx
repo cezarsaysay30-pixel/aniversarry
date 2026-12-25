@@ -44,9 +44,9 @@ export function MaskedHeading({
     <span className={`block overflow-hidden pb-1 ${className}`}>
       <motion.span
         className="block"
-        initial={{ y: '105%', opacity: 0.001 }}
+        initial={{ y: '42%', opacity: 0 }}
         whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{
           duration: MOTION.duration.section,
           delay,
