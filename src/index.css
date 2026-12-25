@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  --color-cream: #FFF8F5;
+  --color-cream-warm: #FFF1E9;
+  --color-blush-bg: #F9EAE8;
+  --color-blush-soft: #F4DDE2;
+  --color-rose: #E8B9C4;
+  --color-burgundy: #713B4B;
+  --color-wine: #492A35;
+  --color-ink: #49343A;
+}
+
+@layer base {
+  html {
+    background-color: #FFF8F5;
+    color: #49343A;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFF8F5;
+    color: #49343A;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background-color: rgba(232, 185, 196, 0.45);
+    color: #492A35;
+  }
+}
+
+/* Subtle film grain texture overlay */
+.film-grain {
+  position: relative;
+}
+
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Tactile fine cotton paper texture */
+.paper-surface {
+  background-color: #FFF9F5;
+  background-image:
+    radial-gradient(rgba(113, 59, 75, 0.03) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 241, 233, 0.45) 0%, rgba(255, 248, 245, 0.85) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Polaroid print frame */
+.polaroid-frame {
+  background: linear-gradient(180deg, #FFFCFA 0%, #FFF7F2 100%);
+  box-shadow:
+    0 12px 32px -12px rgba(73, 42, 53, 0.16),
+    0 2px 6px rgba(73, 42, 53, 0.06),
+    inset 0 0 0 1px rgba(113, 59, 75, 0.08);
+}
+
+/* Slow cinematic zoom for hero and finale */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Soft floating dust motes */
+@keyframes floatMote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -22px, 0);
+    opacity: 0.65;
+  }
+}
+
+.animate-mote {
+  animation: floatMote var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Delicate drifting rose petals */
+@keyframes driftPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.5);
+  }
+  50% {
+    transform: translate3d(var(--sway, 32px), 48vh, 0) rotate(140deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 32px) * -0.5), 108vh, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: driftPetal var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Tactile luxury cotton envelope texture */
+.stationery-paper {
+  background-color: #FFFDF9;
+  background-image:
+    radial-gradient(rgba(113, 61, 76, 0.032) 0.75px, transparent 0),
+    linear-gradient(155deg, #FFFDFB 0%, #FAF0E7 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+/* Equalizer bars for music player */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse var(--eq-dur, 0.9s) ease-in-out var(--eq-delay, 0s) infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-mote,
+  .animate-petal,
+  .eq-bar {
+    animation: none !important;
+  }
+}
