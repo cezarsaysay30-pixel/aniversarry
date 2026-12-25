@@ -216,18 +216,22 @@ export function OpeningLetter({
       </div>
 
       {/* Top Anniversary Stationery Stamp */}
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.1 }}
-        className="relative z-10 flex items-center gap-2.5 sm:gap-3 pt-1"
-      >
-        <span className="h-px w-5 sm:w-10 bg-[#D9AEB5]/70" />
-        <span className="whitespace-nowrap text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.32em] text-[#713D4C]/70">
-          {anniversaryConfig.anniversaryLabel}
-        </span>
-        <span className="h-px w-5 sm:w-10 bg-[#D9AEB5]/70" />
-      </motion.div>
+      {anniversaryConfig.anniversaryLabel ? (
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.1 }}
+          className="relative z-10 flex items-center gap-2.5 sm:gap-3 pt-1"
+        >
+          <span className="h-px w-5 sm:w-10 bg-[#D9AEB5]/70" />
+          <span className="whitespace-nowrap text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.32em] text-[#713D4C]/70">
+            {anniversaryConfig.anniversaryLabel}
+          </span>
+          <span className="h-px w-5 sm:w-10 bg-[#D9AEB5]/70" />
+        </motion.div>
+      ) : (
+        <div className="h-2" />
+      )}
 
       {/* Main Centered Composition */}
       <div className="relative z-10 my-auto flex w-full max-w-xl flex-col items-center py-4 text-center">
@@ -243,34 +247,40 @@ export function OpeningLetter({
             isOpened ? 'h-0' : ''
           }`}
         >
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.15 }}
-            className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#713D4C]/80"
-          >
-            {anniversaryConfig.opening.eyebrow}
-          </motion.p>
-
-          <div className="mt-2.5 overflow-hidden px-2">
-            <motion.h1
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: '0%', opacity: 1 }}
-              transition={{ duration: 0.95, delay: 0.28, ease: MOTION.ease.cinematic }}
-              className="font-serif text-[2.15rem] leading-[1.15] sm:text-5xl font-light italic tracking-wide text-[#572D3B]"
+          {anniversaryConfig.opening.eyebrow && (
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.15 }}
+              className="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#713D4C]/80"
             >
-              {anniversaryConfig.opening.recipient}
-            </motion.h1>
-          </div>
+              {anniversaryConfig.opening.eyebrow}
+            </motion.p>
+          )}
 
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.45 }}
-            className="mt-1.5 font-script text-xl sm:text-2xl text-[#713D4C]/75"
-          >
-            {anniversaryConfig.opening.handwrittenAccent}
-          </motion.p>
+          {anniversaryConfig.opening.recipient && (
+            <div className="mt-2.5 overflow-hidden px-2">
+              <motion.h1
+                initial={{ y: '100%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{ duration: 0.95, delay: 0.28, ease: MOTION.ease.cinematic }}
+                className="font-serif text-[2.15rem] leading-[1.15] sm:text-5xl font-light italic tracking-wide text-[#572D3B]"
+              >
+                {anniversaryConfig.opening.recipient}
+              </motion.h1>
+            </div>
+          )}
+
+          {anniversaryConfig.opening.handwrittenAccent && (
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.45 }}
+              className="mt-1.5 font-script text-xl sm:text-2xl text-[#713D4C]/75"
+            >
+              {anniversaryConfig.opening.handwrittenAccent}
+            </motion.p>
+          )}
         </motion.div>
 
         {/* ============================================================
@@ -522,9 +532,11 @@ export function OpeningLetter({
             </svg>
 
             {/* Handwritten front address & postmark on pocket */}
-            <span className="pointer-events-none absolute bottom-3 left-4 sm:bottom-3.5 sm:left-5 z-20 font-script text-sm sm:text-lg text-[#713D4C]/65">
-              {anniversaryConfig.opening.envelopeNote}
-            </span>
+            {anniversaryConfig.opening.envelopeNote && (
+              <span className="pointer-events-none absolute bottom-3 left-4 sm:bottom-3.5 sm:left-5 z-20 font-script text-sm sm:text-lg text-[#713D4C]/65">
+                {anniversaryConfig.opening.envelopeNote}
+              </span>
+            )}
             <span className="pointer-events-none absolute bottom-3 right-4 sm:bottom-3.5 sm:right-5 z-20 text-[8px] sm:text-[9px] uppercase tracking-[0.22em] text-[#713D4C]/40">
               DEC 26
             </span>
@@ -581,20 +593,24 @@ export function OpeningLetter({
       </div>
 
       {/* Subtle Bottom Editorial Caption */}
-      <motion.div
-        animate={{ opacity: isOpened ? 0 : 1 }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 flex flex-col items-center gap-2 px-12 sm:px-4 pb-1 text-center"
-      >
-        <div className="flex items-center gap-3">
-          <span className="h-px w-6 bg-[#D9AEB5]/65" />
-          <span className="text-[10px] text-[#713D4C]/55">♡</span>
-          <span className="h-px w-6 bg-[#D9AEB5]/65" />
-        </div>
-        <p className="max-w-md font-serif text-sm sm:text-base italic text-[#713D4C]/75">
-          {anniversaryConfig.opening.bottomCaption}
-        </p>
-      </motion.div>
+      {anniversaryConfig.opening.bottomCaption ? (
+        <motion.div
+          animate={{ opacity: isOpened ? 0 : 1 }}
+          transition={{ duration: 0.5 }}
+          className="relative z-10 flex flex-col items-center gap-2 px-12 sm:px-4 pb-1 text-center"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-px w-6 bg-[#D9AEB5]/65" />
+            <span className="text-[10px] text-[#713D4C]/55">♡</span>
+            <span className="h-px w-6 bg-[#D9AEB5]/65" />
+          </div>
+          <p className="max-w-md font-serif text-sm sm:text-base italic text-[#713D4C]/75">
+            {anniversaryConfig.opening.bottomCaption}
+          </p>
+        </motion.div>
+      ) : (
+        <div className="h-2" />
+      )}
     </motion.div>
   );
 }
