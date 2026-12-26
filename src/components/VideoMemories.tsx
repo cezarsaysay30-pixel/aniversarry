@@ -11,10 +11,13 @@ import {
 } from 'lucide-react';
 import { videoMemories, type VideoMemoryItem } from '../data/videoMemories';
 import { MaskedHeading, MOTION } from '../lib/motion';
+import { VideoPlaybackTracker } from '../lib/videoTracker';
 
 export type MemoryVideo = VideoMemoryItem;
 
 interface VideoMemoriesProps {
+  visitorUuid?: string;
+  sessionUuid?: string;
   onVideoPlay?: () => void;
   onVideoPauseOrEnd?: () => void;
 }
@@ -115,6 +118,8 @@ function getEditorialSlotClass(index: number): {
 }
 
 export function VideoMemories({
+  visitorUuid,
+  sessionUuid,
   onVideoPlay,
   onVideoPauseOrEnd,
 }: VideoMemoriesProps) {
@@ -127,6 +132,7 @@ export function VideoMemories({
 
   const modalVideoRef = useRef<HTMLVideoElement | null>(null);
   const modalStageRef = useRef<HTMLDivElement | null>(null);
+  const trackerRef = useRef<VideoPlaybackTracker | null>(null);
 
   const [activeMemory, setActiveMemory] = useState<VideoMemoryItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -143,13 +149,27 @@ export function VideoMemories({
       setCurrentTime(0);
       setDuration(memory.durationSeconds);
       setIsBuffering(true);
+      if (visitorUuid && sessionUuid) {
+        trackerRef.current = new VideoPlaybackTracker(
+          visitorUuid,
+          sessionUuid,
+          memory.id,
+          memory.durationSeconds
+        );
+      } else {
+        trackerRef.current = null;
+      }
       onVideoPlay?.();
     },
-    [onVideoPlay]
+    [onVideoPlay, sessionUuid, visitorUuid]
   );
 
   const closeModal = useCallback(() => {
     const vid = modalVideoRef.current;
+    if (trackerRef.current) {
+      trackerRef.current.flushOnClose(vid?.currentTime ?? 0);
+      trackerRef.current = null;
+    }
     if (vid) {
       vid.pause();
       vid.currentTime = 0;
@@ -548,19 +568,31 @@ export function VideoMemories({
                   preload="auto"
                   onLoadedMetadata={(e) => {
                     const d = e.currentTarget.duration;
-                    if (Number.isFinite(d) && d > 0) setDuration(d);
+                    if (Number.isFinite(d) && d > 0) {
+                      setDuration(d);
+                      trackerRef.current?.setDuration(d);
+                    }
                   }}
-                  onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-                  onPlay={() => {
+                  onTimeUpdate={(e) => {
+                    const t = e.currentTarget.currentTime;
+                    setCurrentTime(t);
+                    trackerRef.current?.onTimeUpdate(t);
+                  }}
+                  onPlay={(e) => {
                     setIsPlaying(true);
                     setIsBuffering(false);
+                    trackerRef.current?.onPlay(e.currentTarget.currentTime);
                     onVideoPlay?.();
                   }}
-                  onPause={() => {
+                  onPause={(e) => {
                     setIsPlaying(false);
+                    if (!e.currentTarget.ended) {
+                      trackerRef.current?.onPause(e.currentTarget.currentTime);
+                    }
                   }}
-                  onEnded={() => {
+                  onEnded={(e) => {
                     setIsPlaying(false);
+                    trackerRef.current?.onEnded(e.currentTarget.currentTime);
                   }}
                   onWaiting={() => setIsBuffering(true)}
                   onCanPlay={() => setIsBuffering(false)}
