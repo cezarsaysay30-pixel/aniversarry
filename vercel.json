@@ -1,6 +1,22 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/api/visitors/anonymous", "destination": "/api/public?route=visitors/anonymous" },
+    { "source": "/api/visitors/consent", "destination": "/api/public?route=visitors/consent" },
+    { "source": "/api/sessions/start", "destination": "/api/public?route=sessions/start" },
+    { "source": "/api/sessions/end", "destination": "/api/public?route=sessions/end" },
+    { "source": "/api/events", "destination": "/api/public?route=events" },
+    { "source": "/api/videos/events", "destination": "/api/public?route=videos/events" },
+
+    { "source": "/api/instagram/login", "destination": "/api/instagram?route=login" },
+    { "source": "/api/instagram/callback", "destination": "/api/instagram?route=callback" },
+    { "source": "/api/instagram/disconnect", "destination": "/api/instagram?route=disconnect" },
+
+    { "source": "/api/admin/dashboard", "destination": "/api/admin?route=dashboard" },
+    { "source": "/api/admin/visitors/:id", "destination": "/api/admin?route=visitor-detail&id=:id" },
+    { "source": "/api/admin/visitors", "destination": "/api/admin?route=visitors" },
+    { "source": "/api/admin/videos", "destination": "/api/admin?route=videos" },
+    { "source": "/api/admin/settings", "destination": "/api/admin?route=settings" },
+
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

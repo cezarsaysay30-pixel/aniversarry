@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { allowMethods, sendJson } from '../../_lib/http.js';
 import { isValidUuid, requireAdmin } from '../../_lib/security.js';
 import { getSupabaseAdmin, isSupabaseConfigured } from '../../_lib/supabase.js';

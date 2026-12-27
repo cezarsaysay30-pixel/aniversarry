@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { allowMethods, sendJson } from '../_lib/http.js';
-import { requireAdmin } from '../_lib/security.js';
-import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabase.js';
+﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { allowMethods, sendJson } from '../../_lib/http.js';
+import { requireAdmin } from '../../_lib/security.js';
+import { getSupabaseAdmin, isSupabaseConfigured } from '../../_lib/supabase.js';
 
 function getRangeCutoff(range: string): string | null {
   const now = Date.now();

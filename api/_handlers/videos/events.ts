@@ -1,7 +1,7 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { allowMethods, parseJsonBody, sendJson } from '../_lib/http.js';
-import { checkRateLimit, isValidUuid, sanitizeString } from '../_lib/security.js';
-import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabase.js';
+﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { allowMethods, parseJsonBody, sendJson } from '../../_lib/http.js';
+import { checkRateLimit, isValidUuid, sanitizeString } from '../../_lib/security.js';
+import { getSupabaseAdmin, isSupabaseConfigured } from '../../_lib/supabase.js';
 
 const ALLOWED_EVENTS = new Set([
   'started',
