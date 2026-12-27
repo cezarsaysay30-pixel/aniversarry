@@ -25,7 +25,8 @@ export function sanitizeMetadata(
     if (!key) continue;
     if (typeof v === 'string') result[key] = sanitizeString(v, 300);
     else if (typeof v === 'number' && Number.isFinite(v)) result[key] = v;
-    else if (typeof v === 'boolean' || v === null) result[key] = v;
+    else if (typeof v === 'boolean') result[key] = v;
+    else if (v === null) result[key] = null;
   }
   return result;
 }
